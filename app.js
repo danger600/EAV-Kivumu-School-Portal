@@ -1,10 +1,13 @@
 const initialStudents = [
  ["NSANZIMANA Marcel","Guel"],["MUTURE Joseph","Street"],["IRAGENA Adolphe","Netwoa"],["MUH... Fabrice","Sadi"],["DUT... Bienvenue","Jafari"],["MUGISHA Emmanuel","Minere"],["MUTURE Kal...","Nsali"],["SHIMIRWA Kevin","Ora"],["WUTITE Christian","Justin"],["SANGWA Olivier","Coster (Chief)"],["MUNEZERO Innocent","Wilson"],["AB... Elyse","Wilson"],["SANO Nick","Adolphe"],["NSUTI Trac...","Rwand..."],["MUGABO James","Git"],["IGY... Damien","Ham... Small"],["HAKIZIMANA Valens","Databuri"],["REMY NSANZ...","Danger"],["MANZI Blaise","Shifoli"],["NIYIKUN... Gentil","Wilpon"],["KAM... Frank","Olilya"],["Alexandre","Buring..."],["K... Pacifique","Blue main"],["H...","Chazo"]
 ].map((s,i)=>({id:i+1,number:i+1,name:s[0],nickname:s[1],status:"review"}));
-let students=JSON.parse(localStorage.getItem("remy-class-students")||"null")||initialStudents;
-let groups=JSON.parse(localStorage.getItem("remy-class-groups")||"[]");
+const readStore=(key,fallback)=>{try{const value=localStorage.getItem(key);return value?JSON.parse(value):fallback;}catch{return fallback;}};
+let students=readStore("remy-class-students",initialStudents);
+let groups=readStore("remy-class-groups",[]);
+if(!Array.isArray(students))students=initialStudents;
+if(!Array.isArray(groups))groups=[];
 const $=id=>document.getElementById(id);
-const save=()=>{localStorage.setItem("remy-class-students",JSON.stringify(students));localStorage.setItem("remy-class-groups",JSON.stringify(groups));};
+const save=()=>{try{localStorage.setItem("remy-class-students",JSON.stringify(students));localStorage.setItem("remy-class-groups",JSON.stringify(groups));}catch{alert("Unable to save in this browser. Check browser storage permissions.");}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function renderStudents(){
  const q=$("searchInput").value.toLowerCase(),sort=$("sortSelect").value;
@@ -12,8 +15,8 @@ function renderStudents(){
  if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
  if(sort==="nickname")list.sort((a,b)=>a.nickname.localeCompare(b.nickname));
  if(sort==="number")list.sort((a,b)=>a.number-b.number);
- $("studentRows").innerHTML=list.map(s=>`<tr><td>${String(s.number).padStart(2,"0")}</td><td class="student-name">${esc(s.name)}</td><td><span class="nickname">${esc(s.nickname||"Not added")}</span></td><td><span class="status review">${s.status==="review"?"Review spelling":"Verified"}</span></td><td class="row-actions"><button data-edit="${s.id}">Edit</button></td></tr>`).join("")||'<tr><td colspan="5">No matching students found.</td></tr>';
- $("studentCount").textContent=students.length;$("heroCount").textContent=students.length;$("nicknameCount").textContent=students.filter(s=>s.nickname.trim()).length;
+ $("studentRows").innerHTML=list.map(s=>`<tr><td>${String(s.number).padStart(2,"0")}</td><td class="student-name">${esc(s.name)}</td><td><span class="nickname">${esc(s.nickname||"Not added")}</span></td><td><span class="status ${s.status==="review"?"review":""}">${s.status==="review"?"Review spelling":"Verified"}</span></td><td class="row-actions"><button data-edit="${s.id}">Edit</button></td></tr>`).join("")||'<tr><td colspan="5">No matching students found.</td></tr>';
+ $("studentCount").textContent=students.length;$("heroCount").textContent=students.length;$("nicknameCount").textContent=students.filter(s=>String(s.nickname||"").trim()).length;
 }
 function renderGroups(){
  $("groupCount").textContent=groups.length;
