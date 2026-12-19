@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c35">
+  <title>Remy | L5 SWD Class Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">R</span><span><b>REMY</b><small>L5 SOFTWARE DEVELOPMENT</small></span></a>
+    <nav><a class="active" href="#overview">Overview</a><a href="#students">Students</a><a href="#groups">Groups</a></nav>
+    <button class="btn btn-outline" id="exportBtn">Export CSV</button>
+  </header>
+  <main>
+    <section class="hero" id="overview">
+      <div class="hero-copy"><p class="eyebrow">CLASS COMMUNITY PLATFORM</p><h1>One class.<br><span>One community.</span></h1><p class="hero-text">A central place to organize L5 Software Development classmates, nicknames and study groups.</p><div class="hero-actions"><a class="btn btn-gold" href="#students">Explore students</a><a class="text-link" href="#groups">View groups →</a></div></div>
+      <div class="hero-panel"><div class="panel-top"><span class="live-dot"></span> CLASS DIRECTORY <span class="panel-tag">L5 SWD</span></div><div class="big-number" id="heroCount">24</div><div class="panel-label">CLASSMATES IN THE NOTEBOOK</div><div class="panel-rule"></div><div class="panel-foot"><span>Student directory</span><span>2026 / 2027</span></div></div>
+    </section>
+    <section class="stats"><article><span class="stat-icon">◎</span><div><b id="studentCount">24</b><small>Students listed</small></div></article><article><span class="stat-icon">▦</span><div><b id="groupCount">0</b><small>Study groups</small></div></article><article><span class="stat-icon">⌕</span><div><b id="nicknameCount">24</b><small>Nicknames recorded</small></div></article></section>
+    <section class="section" id="students">
+      <div class="section-heading"><div><p class="eyebrow">CLASS DIRECTORY</p><h2>Our students</h2><p class="muted">Search by name or nickname. Add or update class records when needed.</p></div><button class="btn btn-dark" id="addStudentBtn">＋ Add student</button></div>
+      <div class="toolbar"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search students or nicknames..."></label><select id="sortSelect" aria-label="Sort students"><option value="number">Notebook order</option><option value="name">Name A–Z</option><option value="nickname">Nickname A–Z</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>NO.</th><th>STUDENT NAME</th><th>NICKNAME</th><th>RECORD</th><th></th></tr></thead><tbody id="studentRows"></tbody></table></div>
+      <p class="note">Names and nicknames were transcribed from the supplied handwritten class list. Please verify spellings marked “Review” before official use.</p>
+    </section>
+    <section class="section groups-section" id="groups"><div class="section-heading"><div><p class="eyebrow">COLLABORATION</p><h2>Study groups</h2><p class="muted">Create groups and assign classmates for collaborative class work.</p></div><button class="btn btn-gold" id="addGroupBtn">＋ Create group</button></div><div id="groupsGrid" class="groups-grid"></div></section>
+  </main>
+  <footer><span>Developed by Remy | L5 SWD</span><span>Class Hub · 2026</span></footer>
+  <dialog id="studentDialog"><form method="dialog" id="studentForm"><div class="dialog-head"><div><p class="eyebrow">CLASS RECORD</p><h3 id="studentDialogTitle">Add student</h3></div><button class="close" value="cancel" aria-label="Close">×</button></div><input type="hidden" id="studentId"><label>Full name<input id="studentName" required maxlength="80" placeholder="Enter full name"></label><label>Nickname<input id="studentNickname" maxlength="50" placeholder="Enter nickname"></label><label>Verification status<select id="studentStatus"><option value="verified">Verified</option><option value="review">Review spelling</option></select></label><div class="dialog-actions"><button class="btn btn-outline" value="cancel">Cancel</button><button class="btn btn-dark" id="saveStudentBtn" value="default">Save student</button></div></form></dialog>
+  <dialog id="groupDialog"><form method="dialog" id="groupForm"><div class="dialog-head"><div><p class="eyebrow">COLLABORATION</p><h3>Create study group</h3></div><button class="close" value="cancel" aria-label="Close">×</button></div><label>Group name<input id="groupName" required maxlength="60" placeholder="e.g. Backend Development"></label><label>Group focus<input id="groupFocus" maxlength="100" placeholder="e.g. API and database project"></label><label>Members<select id="groupMembers" multiple size="7"></select><small>Use Ctrl (Windows) or Command (Mac) to select multiple classmates.</small></label><div class="dialog-actions"><button class="btn btn-outline" value="cancel">Cancel</button><button class="btn btn-dark" id="saveGroupBtn" value="default">Create group</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
