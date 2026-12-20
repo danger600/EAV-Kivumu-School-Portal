@@ -32,3 +32,40 @@ $("groupsGrid").onclick=e=>{const id=Number(e.target.dataset.deleteGroup);if(id&
 $("searchInput").oninput=renderStudents;$("sortSelect").onchange=renderStudents;
 $("exportBtn").onclick=()=>{const rows=[["No.","Student name","Nickname","Status"],...students.sort((a,b)=>a.number-b.number).map(s=>[s.number,s.name,s.nickname,s.status])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="remy-l5-swd-students.csv";a.click();URL.revokeObjectURL(a.href);};
 renderStudents();renderGroups();
+
+// Installable PWA support (no server-side code or database required).
+let deferredInstallPrompt = null;
+const installButton = document.getElementById("installBtn");
+const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  if (installButton && !isStandalone()) installButton.hidden = false;
+});
+
+if (installButton) {
+  installButton.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) {
+      alert("To install: open your browser menu and choose 'Install app' or 'Add to Home screen'.");
+      return;
+    }
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    installButton.hidden = true;
+  });
+}
+
+window.addEventListener("appinstalled", () => {
+  if (installButton) installButton.hidden = true;
+  deferredInstallPrompt = null;
+});
+
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(error => {
+      console.warn("Offline support could not be enabled:", error);
+    });
+  });
+}
