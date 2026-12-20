@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Remy L5 SWD Class Hub",
+  "short_name": "L5 SWD Hub",
+  "description": "Student directory and study groups for L5 Software Development.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#101c35",
+  "theme_color": "#101c35",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
