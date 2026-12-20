@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101c35">
+  <meta name="description" content="Remy L5 SWD Class Hub — student directory and study groups.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
   <title>Remy | L5 SWD Class Hub</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -11,7 +18,7 @@
   <header class="topbar">
     <a class="brand" href="#"><span class="brand-mark">R</span><span><b>REMY</b><small>L5 SOFTWARE DEVELOPMENT</small></span></a>
     <nav><a class="active" href="#overview">Overview</a><a href="#students">Students</a><a href="#groups">Groups</a></nav>
-    <button class="btn btn-outline" id="exportBtn">Export CSV</button>
+    <div class="header-actions"><button class="btn btn-outline" id="installBtn" hidden>＋ Install app</button><button class="btn btn-outline" id="exportBtn">Export CSV</button></div>
   </header>
   <main>
     <section class="hero" id="overview">
